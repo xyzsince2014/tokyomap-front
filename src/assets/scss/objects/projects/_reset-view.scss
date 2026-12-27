@@ -1,0 +1,27 @@
+@charset "UTF-8";
+
+@use 'foundation' as f;
+
+.p-reset-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background-color: f.$colour-white;
+  color: f.$colour-black;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    background-color: f.$colour-gray-light;
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+  }
+}
