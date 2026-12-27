@@ -14,11 +14,11 @@
   }
 
   @else if ($size == 'm') {
-    @include va.view-at(u) {
+    @include va.view-at(p) {
       font-size: 14px;
     }
 
-    @include va.view-at(l) {
+    @include va.view-at(s) {
       font-size: 12px;
     }
   }

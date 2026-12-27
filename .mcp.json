@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "pnpm",
+      "args": [
+        "dlx",
+        "@playwright/mcp@0.0.88",
+        "--headless",
+        "--isolated",
+        "--caps=network",
+        "--output-dir=node_modules/.cache/playwright-mcp"
+      ]
+    }
+  }
+}
