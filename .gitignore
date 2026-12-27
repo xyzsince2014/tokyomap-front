@@ -22,6 +22,9 @@ public/
 # vscode
 .vscode/chrome
 
+# Claude Code personal settings
+.claude/settings.local.json
+
 # test coverage
 src/tests/coverage/
 buildcache/
