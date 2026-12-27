@@ -67,7 +67,7 @@ Claude Code can take a GitHub issue from implementation to a PR and a deploy to 
 3. Run `claude` in this directory, or open it in the Code tab of the Claude desktop app.
    Approve the `playwright` MCP server the first time.
 4. Run `/fe-issue <issue-number>`. Claude then:
-   1. creates `feature/issue-<issue-number>` from `develop`
+   1. creates `feature/issue_<issue-number>` from `develop`
    2. implements the issue, and runs lint, type check, tests and build
    3. checks the UI in the browser with `pnpm start`
    4. opens a PR against `develop`

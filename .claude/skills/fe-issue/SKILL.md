@@ -61,7 +61,7 @@ Never submit a payment to a real endpoint. Always mock `/api/payments`.
 1. Review `git diff` and remove anything unrelated to the issue.
 2. Stage files by explicit path, never `git add .` or `git add -A`.
 3. Commit with a conventional message, e.g. `feat: add tweet filter`.
-4. `git push -u origin feature/issue-$ARGUMENTS`
+4. `git push -u origin feature/issue_$ARGUMENTS`
 5. `gh pr create --base develop` with this body:
 
 ```markdown
