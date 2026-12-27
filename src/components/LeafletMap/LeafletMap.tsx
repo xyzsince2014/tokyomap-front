@@ -2,8 +2,10 @@ import * as L from 'leaflet';
 import {MapContainer, TileLayer, ZoomControl} from 'react-leaflet';
 
 import CustomMarker from '../../containers/LeafletMap/CustomMarker';
+import ResetViewControl from '../../containers/LeafletMap/ResetViewControl';
 import SignedInControls from './SignedInControls';
 import SignedOutControls from './SignedOutControls';
+import {INITIAL_CENTER, INITIAL_ZOOM} from '../../utils/initialView';
 
 export interface LeafletMapProps {
   tweets?: Tweet[];
@@ -16,8 +18,8 @@ const LeafletMap: React.FC<LeafletMapProps> = ({
 }) => (<>
     <MapContainer
       className="l-leafletmap"
-      center={[35.680722, 139.767271]}
-      zoom={15}
+      center={INITIAL_CENTER}
+      zoom={INITIAL_ZOOM}
       maxBounds={L.latLngBounds([35.2564493, 139.1532045], [35.8559256, 140.4057111])}
       zoomControl={false}
     >
@@ -26,6 +28,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({
         attribution='&copy; <a href="https://stadiamaps.com/">Stadia Maps</a>'
       />
       <ZoomControl position="bottomright" />
+      <ResetViewControl />
       {tweets.map(t => (
         <CustomMarker key={`tweet_${t.tweetId}`} tweet={t} />
       ))}
