@@ -16,12 +16,13 @@ const GENERIC = 'Payment could not be completed. Please try again.';
  */
 const normalise = (e: unknown): PspErrorShape => {
   if (axios.isAxiosError(e)) {
-    const data = e.response?.data as { error?: string } | undefined;
-    return { status: e.response?.status, code: data?.error };
+    // read the PSP body's code, not AxiosError.code, which holds transport codes such as ERR_NETWORK
+    const data = e.response?.data as { code?: string } | undefined;
+    return { status: e.response?.status, code: data?.code };
   }
   // paidy.js attaches the PSP response to the Error it rejects with
-  const fromSdk = e as { status?: number; error?: string };
-  return { status: fromSdk?.status, code: fromSdk?.error };
+  const fromSdk = e as { status?: number; code?: string };
+  return { status: fromSdk?.status, code: fromSdk?.code };
 };
 
 /**
@@ -37,7 +38,12 @@ const paymentErrorMessage = (e: unknown): string => {
   if (code === 'card_expired') {
     return 'Your card has expired. Please use a different card.';
   }
-  if (code === 'invalid_request') {
+  if (
+    code === 'invalid_request' ||
+    code === 'token_not_found' ||
+    code === 'token_already_used' ||
+    code === 'token_expired'
+  ) {
     return 'Please check your card details and try again.';
   }
 

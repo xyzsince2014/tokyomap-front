@@ -8,6 +8,16 @@ import {toCents} from '../../utils/money';
 import paymentErrorMessage from '../../utils/paymentErrorMessage';
 import {getConfig, getOrder, createOrder, Order} from '../../services/payment/payment';
 
+/**
+ * Expands the two-digit year printed on cards to the four digits the PSP expects.
+ * An incomplete year is left as is, so the PSP rejects it as invalid rather than as expired.
+ *
+ * @param year the year as typed, e.g. '30'
+ * @returns the four-digit year, e.g. 2030
+ */
+const toFullYear = (year: string): number =>
+  year.length === 2 ? 2000 + Number(year) : Number(year);
+
 /*
  * Checkout container — owns all state and side effects for the PSP flow:
  *   1. load paidy.js (URL + publishable key come from the BFF)
@@ -87,9 +97,14 @@ const EnhancedCheckout: React.FC = () => {
     setOrder(null);
     try {
       const {number, expMonth, expYear, cvc, amount} = form;
-      const token = await window.Paidy.tokenize({number, expMonth, expYear, cvc});
+      const token = await window.Paidy.tokenize({
+        number,
+        expMonth: Number(expMonth),
+        expYear: toFullYear(expYear),
+        cvc,
+      });
       // the payer types dollars; the API carries cents
-      const created = await createOrder(token.tokenId, toCents(amount));
+      const created = await createOrder(token.tokenId, toCents(Number(amount)));
       setOrder(created);
     } catch (e) {
       logError('checkout payment failed', e);
@@ -113,7 +128,7 @@ const EnhancedCheckout: React.FC = () => {
     message,
     order,
     // amount is dollars as typed by the payer, minimum one cent
-    canPay: sdkReady && !busy && !settledOrInFlight && toCents(form.amount) >= 1,
+    canPay: sdkReady && !busy && !settledOrInFlight && toCents(Number(form.amount)) >= 1,
   };
 
   return (

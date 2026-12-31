@@ -47,7 +47,7 @@ const PaymentForm: React.FC<PaymentFormProps> = ({form, status, onFormChange, on
               step={0.01}
               placeholder="0.00"
               value={amount}
-              onChange={e => onFormChange({amount: Number(e.target.value)})}
+              onChange={e => onFormChange({amount: e.target.value})}
             />
           </span>
         </label>
@@ -68,8 +68,9 @@ const PaymentForm: React.FC<PaymentFormProps> = ({form, status, onFormChange, on
               id="checkout-exp-month"
               className="p-checkout__input"
               type="number"
+              placeholder="MM"
               value={expMonth}
-              onChange={e => onFormChange({expMonth: Number(e.target.value)})}
+              onChange={e => onFormChange({expMonth: e.target.value})}
             />
           </label>
           <label className="p-checkout__field" htmlFor="checkout-exp-year">
@@ -77,9 +78,11 @@ const PaymentForm: React.FC<PaymentFormProps> = ({form, status, onFormChange, on
             <input
               id="checkout-exp-year"
               className="p-checkout__input"
-              type="number"
+              inputMode="numeric"
+              maxLength={2}
+              placeholder="YY"
               value={expYear}
-              onChange={e => onFormChange({expYear: Number(e.target.value)})}
+              onChange={e => onFormChange({expYear: e.target.value.replace(/\D/g, '')})}
             />
           </label>
           <label className="p-checkout__field" htmlFor="checkout-cvc">

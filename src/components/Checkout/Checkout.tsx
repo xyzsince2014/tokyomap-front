@@ -2,11 +2,12 @@ import {Order} from '../../services/payment/payment';
 import CheckoutComplete from './CheckoutComplete';
 import PaymentForm from './PaymentForm';
 
+// every field is kept as typed, so an empty field stays empty rather than becoming 0
 export interface CheckoutForm {
-  amount: number;
+  amount: string;
   number: string;
-  expMonth: number;
-  expYear: number;
+  expMonth: string;
+  expYear: string;
   cvc: string;
 }
 
@@ -25,7 +26,7 @@ export interface CheckoutProps {
   onDone?: () => void;
 }
 
-export const EMPTY_FORM: CheckoutForm = {amount: 0, number: '', expMonth: 0, expYear: 0, cvc: ''};
+export const EMPTY_FORM: CheckoutForm = {amount: '', number: '', expMonth: '', expYear: '', cvc: ''};
 const EMPTY_STATUS: CheckoutStatus = {sdkReady: false, message: '', order: null, canPay: false};
 
 // the payer is done once the payment is authorised (manual capture) or already captured (automatic).
